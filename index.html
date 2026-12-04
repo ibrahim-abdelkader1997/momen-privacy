@@ -1,222 +1,302 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تطبيق مؤمن صلاة - Momen Prayer</title>
-    <style>
-        :root {
-            --bg-color: #0b0f19;
-            --card-bg: rgba(30, 41, 59, 0.7);
-            --accent-green: #34d399;
-            --accent-cyan: #22d3ee;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: rgba(52, 211, 153, 0.2);
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.8;
-            padding: 20px;
-            background-image: radial-gradient(circle at 10% 20%, rgba(34, 211, 238, 0.05) 0%, transparent 40%),
-                              radial-gradient(circle at 90% 80%, rgba(52, 211, 153, 0.05) 0%, transparent 40%);
-            min-height: 100vh;
-        }
-        .wrapper {
-            max-width: 850px;
-            margin: 40px auto;
-        }
-        .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 40px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            margin-bottom: 25px;
-        }
-        h1 {
-            font-size: 28px;
-            color: var(--accent-green);
-            margin-bottom: 10px;
-            text-align: center;
-        }
-        .subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-bottom: 30px;
-        }
-        h2 {
-            font-size: 20px;
-            color: var(--accent-cyan);
-            margin-top: 25px;
-            margin-bottom: 12px;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            padding-bottom: 6px;
-        }
-        p, li {
-            color: #cbd5e1;
-            font-size: 15px;
-            margin-bottom: 10px;
-        }
-        ul {
-            padding-right: 20px;
-        }
-        a { color: var(--accent-cyan); word-break: break-all; }
-        .badge-offline {
-            display: inline-block;
-            background: rgba(52, 211, 153, 0.1);
-            color: var(--accent-green);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            border: 1px solid var(--accent-green);
-        }
-        .lang-section {
-            margin-top: 40px;
-            border-top: 1px dashed rgba(255,255,255,0.1);
-            padding-top: 30px;
-        }
-        .footer {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 13px;
-            margin-top: 40px;
-        }
-        .hash {
-            direction: ltr;
-            text-align: left;
-            font-family: monospace;
-            font-size: 12px;
-            word-break: break-all;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="سياسة الخصوصية لتطبيق مؤمن صلاة - Momen Prayer. تطبيق إسلامي مجاني بدون إعلانات أو تتبع.">
+  <meta name="theme-color" content="#071311">
+  <title>مؤمن صلاة | الخصوصية والمعلومات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071311; --bg2:#0d1f1b; --surface:#122825; --surface2:#18332f; --surface3:#1d3d38;
+      --gold:#d6a756; --gold-soft:#f0d89a; --emerald:#4fb89a; --emerald-soft:#8dd9c3;
+      --text:#ecf6f2; --muted:#a8c7bf; --line:rgba(214,167,86,.22); --line2:rgba(79,184,154,.18);
+      --danger:#ffb4ab; --radius:24px; --radius-sm:14px;
+      --shadow:0 18px 50px rgba(0,0,0,.28);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:'Cairo',Tahoma,Arial,sans-serif; color:var(--text); line-height:1.9;
+      background:
+        radial-gradient(ellipse 900px 500px at 15% -5%, rgba(79,184,154,.18), transparent 60%),
+        radial-gradient(ellipse 700px 420px at 90% 10%, rgba(214,167,86,.14), transparent 60%),
+        linear-gradient(180deg, #06110f 0%, var(--bg) 35%, #081614 100%);
+      min-height:100vh;
+    }
+    .pattern{
+      position:fixed; inset:0; pointer-events:none; opacity:.18;
+      background-image:
+        linear-gradient(30deg, rgba(214,167,86,.10) 12%, transparent 12.5%, transparent 87%, rgba(214,167,86,.10) 87.5%, rgba(214,167,86,.10)),
+        linear-gradient(150deg, rgba(214,167,86,.10) 12%, transparent 12.5%, transparent 87%, rgba(214,167,86,.10) 87.5%, rgba(214,167,86,.10)),
+        linear-gradient(30deg, rgba(214,167,86,.10) 12%, transparent 12.5%, transparent 87%, rgba(214,167,86,.10) 87.5%, rgba(214,167,86,.10)),
+        linear-gradient(150deg, rgba(214,167,86,.10) 12%, transparent 12.5%, transparent 87%, rgba(214,167,86,.10) 87.5%, rgba(214,167,86,.10));
+      background-size:80px 140px; background-position:0 0,0 0,40px 70px,40px 70px;
+      mask-image:linear-gradient(180deg, rgba(0,0,0,.7), rgba(0,0,0,.15));
+    }
+    .wrap{max-width:980px; margin:0 auto; padding:28px 18px 56px; position:relative;}
+    .hero{
+      background:linear-gradient(160deg, rgba(24,51,47,.96), rgba(13,31,27,.96));
+      border:1px solid var(--line); border-radius:32px; padding:34px 28px 28px;
+      box-shadow:var(--shadow); overflow:hidden; position:relative;
+    }
+    .hero:before{
+      content:""; position:absolute; inset:-40% auto auto -10%; width:320px; height:320px;
+      background:radial-gradient(circle, rgba(214,167,86,.22), transparent 68%); pointer-events:none;
+    }
+    .hero-top{display:flex; gap:22px; align-items:center; justify-content:space-between; flex-wrap:wrap;}
+    .brand{display:flex; gap:16px; align-items:center;}
+    .logo{
+      width:72px; height:72px; border-radius:22px; display:grid; place-items:center;
+      background:linear-gradient(180deg, #21423d, #132c28); border:1px solid var(--line);
+      box-shadow:0 10px 24px rgba(0,0,0,.25); color:var(--gold); font-size:34px;
+    }
+    .eyebrow{color:var(--gold-soft); font-size:13px; font-weight:700; letter-spacing:.02em; margin-bottom:4px;}
+    h1{margin:0; font-size:clamp(30px,5vw,46px); line-height:1.25; color:#f7fbf9; font-weight:800;}
+    h1 .gold{color:var(--gold);}
+    .hero p{margin:14px 0 0; color:var(--muted); max-width:760px; font-size:16px;}
+    .meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:999px;
+      background:rgba(79,184,154,.10); border:1px solid var(--line2); color:#d8efe8; font-size:13px; font-weight:700;
+    }
+    .pill.gold{background:rgba(214,167,86,.10); border-color:var(--line); color:var(--gold-soft);}
+    .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:13px 20px; border-radius:16px; text-decoration:none; font-weight:800; font-size:15px;
+      transition:transform .15s ease, opacity .15s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:linear-gradient(180deg, #e3bc72, #c9973e); color:#1a2a16;}
+    .btn-secondary{background:rgba(255,255,255,.04); color:var(--text); border:1px solid var(--line2);}
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:16px; margin-top:18px;}
+    .card{
+      grid-column:span 12; background:linear-gradient(180deg, rgba(18,40,37,.95), rgba(15,34,31,.95));
+      border:1px solid rgba(168,199,191,.13); border-radius:var(--radius); padding:24px 22px; box-shadow:0 8px 24px rgba(0,0,0,.16);
+    }
+    @media(min-width:760px){ .card.half{grid-column:span 6;} }
+    .card h2{
+      margin:0 0 14px; font-size:22px; line-height:1.4; color:#f3f8f6; display:flex; align-items:center; gap:10px;
+    }
+    .icon{
+      width:38px; height:38px; border-radius:12px; display:grid; place-items:center; flex:0 0 auto;
+      background:rgba(214,167,86,.12); color:var(--gold); border:1px solid rgba(214,167,86,.18); font-size:18px;
+    }
+    .card p{margin:0 0 12px; color:#d7e8e3; font-size:15px;}
+    .card p:last-child{margin-bottom:0}
+    ul{margin:0; padding:0 20px 0 0; color:#d7e8e3;}
+    li{margin:10px 0; font-size:15px;}
+    li strong{color:#f1f8f6;}
+    a{color:var(--gold-soft); text-decoration-thickness:1px; text-underline-offset:3px;}
+    .muted{color:var(--muted);}
+    .highlight{
+      background:rgba(79,184,154,.08); border:1px solid rgba(79,184,154,.18);
+      border-radius:16px; padding:14px 16px; color:#dff3ec; margin-top:10px;
+    }
+    .hash{
+      direction:ltr; text-align:left; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-size:12px; line-height:1.8; background:#0a1917; color:#d7efe8; padding:14px 16px;
+      border-radius:14px; border:1px solid rgba(168,199,191,.14); overflow-wrap:anywhere; margin:10px 0;
+    }
+    .kvs{display:grid; gap:10px; margin-top:8px;}
+    .kv{display:flex; gap:10px; justify-content:space-between; padding:10px 0; border-bottom:1px dashed rgba(168,199,191,.14); font-size:14px;}
+    .kv:last-child{border-bottom:0; padding-bottom:0}
+    .k{color:var(--muted)} .v{color:#eef8f5; font-weight:700; text-align:left; direction:ltr}
+    .v.ar{direction:rtl; text-align:right}
+    .section-title{margin:28px 6px 8px; color:var(--gold-soft); font-size:14px; font-weight:800; letter-spacing:.02em;}
+    .footer{
+      margin-top:22px; padding:22px 10px 0; text-align:center; color:var(--muted); font-size:13px;
+      border-top:1px solid rgba(168,199,191,.12);
+    }
+    .footer .brandline{color:var(--gold-soft); font-weight:800; font-size:15px; margin-bottom:6px;}
+    .en{direction:ltr; text-align:left; font-family:'Cairo',Tahoma,Arial,sans-serif;}
+    .en ul{padding:0 0 0 20px;}
+    .small{font-size:13px; color:var(--muted);}
+    .badge-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+    .badge{font-size:12px; padding:6px 10px; border-radius:999px; background:#102522; border:1px solid rgba(168,199,191,.14); color:#d6e8e3;}
+  </style>
 </head>
 <body>
+  <div class="pattern" aria-hidden="true"></div>
+  <div class="wrap">
 
-    <div class="wrapper">
-        <!-- قسم حول التطبيق وسياسة الخصوصية بالعربية -->
-        <div class="card">
-            <h1>تطبيق مؤمن صلاة (Momen Prayer)</h1>
-            <div class="subtitle">المطور: إبراهيم عبد القادر | الإصدار: 2.0.0 | آخر تحديث: 1 ديسمبر 2026</div>
-
-            <div style="text-align: center;">
-                <span class="badge-offline">✔ يعمل دون إنترنت في كل الوظائف الأساسية</span>
-            </div>
-
-            <h2>حول التطبيق</h2>
-            <p>تطبيق إسلامي خدمي لمواقيت الصلاة والقبلة والقرآن والتفسير والزكاة والحديث والدعاء والذكر وأسماء الله الحسنى. التطبيق مجاني بالكامل، بلا إعلانات، وبلا اشتراكات، وبلا تبرعات أو محافظ إلكترونية.</p>
-
-            <h2>سياسة الخصوصية والأمان</h2>
-            <ul>
-                <li><strong>عدم جمع البيانات:</strong> لا يجمع التطبيق أو يشارك أي بيانات شخصية، ولا يستخدم أي معرّفات إعلانية أو أدوات تتبّع.</li>
-                <li><strong>الخصوصية المحلية:</strong> حسابات المواقيت والقبلة والإعدادات وسجل الصلوات والذكر تُعالج وتُحفظ على جهازك فقط. ويكفي موقع تقريبي بمستوى المدينة؛ ويُحفظ آخر خط عرض/طول محليًا لإعادة الحساب.</li>
-                <li><strong>الإنترنت للتلاوة الاختيارية فقط:</strong> جزء عمّ (السور ٧٨–١١٤) مضمّن داخل التطبيق ويعمل دون أي اتصال. ولا يتصل التطبيق بالشبكة إلا إذا اخترت بثّ أو تنزيل سورة من خارج جزء عمّ. حينها يُطلب ملف التلاوة فقط من خادم AlQuran Cloud (Islamic Network)، دون إرسال اسم أو موقع أو معرّف. ويرى الخادم عنوان IP الخاص بالاتصال كما في أي طلب HTTPS، ولا يُرفق التطبيق أي معرّف إضافي. تُحفظ التنزيلات في مساحة التطبيق الخاصة، ويمكن حذف كل سورة من شاشتها.</li>
-                <li><strong>بدون إعلانات أو تتبّع:</strong> لا يوجد أي طرف ثالث يراقب نشاطك داخل التطبيق.</li>
-                <li><strong>بدون نظام تحديث داخلي:</strong> لا يحتوي التطبيق على أي فحص للتحديثات. تتم التحديثات خارج التطبيق عبر قناة التوزيع التي تختارها.</li>
-                <li><strong>الأذونات:</strong> الموقع التقريبي (للمواقيت والقبلة)، الإشعارات، الاهتزاز، إعادة التشغيل، إبقاء الجهاز نشطًا، المنبّهات الدقيقة، الخدمة الأمامية، والإنترنت (للتلاوة الاختيارية لسور خارج جزء عمّ فقط؛ جزء عمّ مضمّن). لا يوجد إذن تثبيت حزم ولا إذن تخزين مشترك.</li>
-                <li><strong>الإشعارات وشاشة القفل:</strong> الإشعارات محلية، وقد يظهر اسم الصلاة ووقتها على شاشة القفل. يمكنك تغيير ذلك من إعدادات الإشعارات في أندرويد.</li>
-                <li><strong>الخرائط:</strong> زر الاتجاهات في شاشة القبلة قد يسلّم إحداثياتك إلى تطبيق الخرائط أو المتصفح؛ ولذلك التطبيق سياسة خصوصية خاصة به. ولا يرسل «مؤمن صلاة» شيئًا بنفسه.</li>
-                <li><strong>مسح البيانات المؤقتة:</strong> زر «مسح البيانات المؤقتة» في الإعدادات يحذف مخزن التطبيق المؤقت وثلاث علامات عابرة لمنع تكرار التنبيه فقط. ولا يمسّ الإعدادات أو الموقع أو العلامات أو المفضلة أو سجل الصلوات والذكر أو التلاوات المنزّلة أو أي محتوى مضمّن.</li>
-                <li><strong>تصفير اختياري ومؤكد:</strong> زر «تصفير عدادات الذكر وسجل الصلوات» يصفّر عدّاد التسبيح والذكر وسجلاته اليومية وسجل الصلوات الخمس فقط، بعد تأكيد صريح. ولا يحذف الإعدادات أو الموقع أو العلامات أو المفضلة أو التلاوات المضمّنة أو المنزّلة أو أي محتوى قرآن أو حديث أو دعاء أو أسماء.</li>
-            </ul>
-
-            <h2>الأمان والتحقق المستقل</h2>
-            <p>ملف APK للإصدار الحالي (2.0.0) يحمل بصمة SHA-256 التالية:</p>
-            <p class="hash">eae65f75a6e62288d06372a20c4c730517ce667fe5a2a80bb78f3b7ba55734f9</p>
-            <p>التقارير المستقلة المتاحة حاليًا أُجريت على ملف APK الإصدار <strong>1.0.0</strong>، وهي محفوظة كشاهد تاريخي وليست تحققًا من الإصدار 2.0.0؛ ولا يزال الفحص الجديد قيد الانتظار:</p>
-            <ul>
-                <li><a href="https://www.virustotal.com/gui/file/4c3dab059bd894f6790c15bd94fb075df0686b2a4c5e1f895c2576e2c77a4f2b">تقرير فحص VirusTotal (ملف APK الإصدار 1.0.0)</a></li>
-                <li><a href="https://mobsf.live/static_analyzer/f902ce92457fa75ecdb984e48dc1df59/">تقرير التحليل الساكن MobSF (ملف APK الإصدار 1.0.0)</a></li>
-                <li><a href="https://ibrahim-abdelkader1997.github.io/momen-privacy/">سياسة الخصوصية (عبر الإنترنت)</a></li>
-            </ul>
-
-            <h2>المحتوى المضمَّن والتلاوة الاختيارية</h2>
-            <p>نص القرآن كاملًا، والتفسير، والأحاديث، والأدعية، والأسماء، وتلاوة جزء عمّ (السور ٧٨–١١٤)، وكل التسجيلات الصوتية المضمّنة موجودة داخل ملف التطبيق وتعمل دون إنترنت. والميزة الشبكية الوحيدة هي البثّ أو التنزيل الاختياري لبقية السور بصوت الشيخ مشاري راشد العفاسي، عبر AlQuran Cloud (Islamic Network): تُبثّ أو تُنزَّل عند طلبك فقط، ولا ينزّل التطبيق شيئًا تلقائيًا.</p>
-            <ul>
-                <li><strong>نص القرآن:</strong> نص تنزيل (Tanzil) بالرسم العثماني، الإصدار 1.1، برواية حفص عن عاصم — رخصة CC BY 3.0، محفوظ كما هو دون تعديل.</li>
-                <li><strong>خط القرآن:</strong> Amiri Quran — رخصة الخط المفتوح SIL OFL 1.1.</li>
-                <li><strong>التفسير:</strong> التفسير الميسر، مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة، عبر QuranEnc.com — يُعاد نشره كما هو.</li>
-                <li><strong>الحديث:</strong> مجموعة fawazahmed0 — رخصة The Unlicense (ملكية عامة).</li>
-                <li><strong>الأسماء:</strong> مجموعة Names_Of_Allah_Json (رخصة MIT) عن كتاب «شرح أسماء الله الحسنى» للدكتور سعيد بن علي بن وهف القحطاني. تُعرض الشروح كما وردت دون إضافة.</li>
-                <li><strong>الصوت:</strong> تسجيلات CC0 لـ Adam-synagda وsonically_sound، وأذان فجر برخصة CC BY 3.0 من المركز الإسلامي بمالمو، وخمسة تسجيلات أذان من الدوحة (قطر) تحمل علامة الملكية العامة (Public Domain Mark 1.0)، وتسجيل «صلى الله عليه وسلم» للمنشئ Ibra7imbey عبر منصة Pixabay بموجب ترخيص محتوى Pixabay، ونغمات الصلاة على النبي والإشعارات من إنتاج التطبيق.</li>
-                <li><strong>تلاوة جزء عمّ:</strong> مشاري راشد العفاسي، عبر AlQuran Cloud (Islamic Network). جزء عمّ مضمّن داخل التطبيق بجودة ١٢٨ كيلوبت ويعمل دون اتصال. حقوق التلاوة لأصحابها، والتطبيق لا يدّعي ملكيتها، ويوفر حذف أي سورة منزّلة.</li>
-            </ul>
-            <p>وتتوفر كل الإسنادات ونصوص الرخص كاملةً دون إنترنت داخل التطبيق عبر <strong>الإعدادات ← المصادر والرخص والإسنادات</strong>.</p>
-
-            <h2>مصادر الحديث والدعاء والأسماء</h2>
-            <p>الأحاديث مأخوذة فقط من المصادر الصحيحة — صحيح البخاري، صحيح مسلم، سنن أبي داود، جامع الترمذي، سنن النسائي، سنن ابن ماجه — مع ذكر الكتاب ورقم الحديث. والأدعية من القرآن والسنة الصحيحة، وتتبع البيانات مجموعة الحديث مفتوحة المصدر fawazahmed0 (رخصة The Unlicense / ملكية عامة) وترقيم موقع sunnah.com. والأسماء من مجموعة Names_Of_Allah_Json (رخصة MIT) عن كتاب القحطاني، وتُعرض نصوصها كما وردت.</p>
-
-            <h2>الدعم والتواصل</h2>
-            <p>تطبيق «مؤمن صلاة» مجاني، بلا إعلانات أو حسابات أو اشتراكات أو تبرعات أو محافظ إلكترونية أو ميزات مدفوعة. وتعرض الإعدادات رابط تواصل اختياري عبر واتساب للاستفسارات والإبلاغ عن المشكلات؛ ولواتساب سياسة خصوصية خاصة به، ولا يرسل التطبيق أي بيانات تلقائيًا.</p>
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">☪</div>
+          <div>
+            <div class="eyebrow">MOMEN PRAYER · مؤمن صلاة</div>
+            <h1>الخصوصية <span class="gold">أولاً</span></h1>
+          </div>
         </div>
+      </div>
+      <p>تطبيق إسلامي عربي شامل للصلاة والقرآن والأذكار — بتصميم عصري هادئ، وبدون إعلانات، وبدون تتبّع، وبدون اشتراكات. بياناتك تبقى على جهازك.</p>
+      <div class="meta">
+        <span class="pill gold">الإصدار 2.0.1 (9)</span>
+        <span class="pill">آخر تحديث: 4 ديسمبر 2026</span>
+        <span class="pill">بدون إعلانات · بدون تتبّع</span>
+        <span class="pill">Offline-first</span>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/ibrahim-abdelkader1997/momen-salah-releases/releases/latest" rel="noopener">تحميل أحدث إصدار</a>
+        <a class="btn btn-secondary" href="https://github.com/ibrahim-abdelkader1997/momen-salah" rel="noopener">مستودع الكود</a>
+      </div>
+    </header>
 
-        <!-- قسم بالإنجليزية -->
-        <div class="card lang-section" dir="ltr" style="text-align: left;">
-            <h1 style="color: var(--accent-cyan);">Momen Prayer App</h1>
-            <div class="subtitle" style="text-align: left;">Developer: Ibrahim Abdelkader | Version: 2.0.0 | Last updated: 1 December 2026</div>
-
-            <h2 style="color: var(--accent-green);">About the App</h2>
-            <p>Momen Prayer is a free Islamic utility app for prayer times, Qibla, the complete Quran with tafsir, Zakat, hadith, duas, dhikr and the 99 Names of Allah. It has no ads, no subscriptions, no donations and no cash wallets.</p>
-
-            <h2 style="color: var(--accent-green);">Privacy Policy</h2>
-            <ul>
-                <li><strong>No Data Collection:</strong> The app collects and shares no personal data and uses no advertising or tracking identifiers.</li>
-                <li><strong>Local privacy:</strong> Prayer-time and Qibla calculations, settings, prayer records and dhikr records are processed and stored only on your device. Only an approximate, city-level location is requested; the last fix is rounded to about 1 km and stored locally for recalculation.</li>
-                <li><strong>Internet for optional recitation only:</strong> Juz Amma (surahs 78–114) is bundled inside the app and works with no connection. The app contacts the network only when you choose to stream or download a surah outside Juz Amma. It then requests the audio file only from AlQuran Cloud (Islamic Network), with no name, location or identifier attached. The CDN necessarily sees the IP address of your connection, as with any HTTPS request; the app attaches no additional identifier. Downloads stay in the app's private storage and each can be deleted from its own row.</li>
-                <li><strong>No Trackers or Ads:</strong> Zero third-party trackers or advertisements.</li>
-                <li><strong>No in-app updater:</strong> There is no update checker. Updates are delivered outside the app by the distribution channel you choose.</li>
-                <li><strong>Permissions:</strong> approximate location (prayer times and Qibla), notifications, vibrate, boot completed, wake lock, exact alarms, foreground service, and Internet (optional recitation outside Juz Amma only; Juz Amma is bundled). There is no install-packages permission and no shared-storage permission.</li>
-                <li><strong>Notifications and lock screen:</strong> notifications are generated locally and may show the prayer name and time on the lock screen. You can change this in Android's notification settings.</li>
-                <li><strong>Maps:</strong> the Qibla directions button may hand your coordinates to your maps app or browser, which has its own privacy policy. Momen Prayer itself sends nothing.</li>
-                <li><strong>Clear temporary data:</strong> the button in Settings removes only the app cache and three transient duplicate-alert guards. It does not touch settings, location, bookmarks, favourites, prayer or dhikr records, downloaded recitations, or any bundled content.</li>
-                <li><strong>Optional, confirmed reset:</strong> the "Reset dhikr counters and prayer tracker" button resets only the tasbeeh/dhikr counter, its daily records and the five-prayer tracker, after an explicit confirmation. It does not delete settings, location, bookmarks, favourites, bundled or downloaded recitations, or any Quran, hadith, dua or Names content.</li>
-            </ul>
-
-            <h2 style="color: var(--accent-green);">Security &amp; Verification</h2>
-            <p>The current release (v2.0.0) APK has this SHA-256:</p>
-            <p class="hash">eae65f75a6e62288d06372a20c4c730517ce667fe5a2a80bb78f3b7ba55734f9</p>
-            <p>The independent reports currently available were made for the <strong>v1.0.0</strong> APK. They are kept as historical evidence and are not a verification of v2.0.0; a fresh scan is pending.</p>
-            <ul>
-                <li><a href="https://www.virustotal.com/gui/file/4c3dab059bd894f6790c15bd94fb075df0686b2a4c5e1f895c2576e2c77a4f2b">VirusTotal scan report (v1.0.0 APK)</a></li>
-                <li><a href="https://mobsf.live/static_analyzer/f902ce92457fa75ecdb984e48dc1df59/">MobSF static-analysis report (v1.0.0 APK)</a></li>
-                <li><a href="https://ibrahim-abdelkader1997.github.io/momen-privacy/">Privacy policy (online)</a></li>
-            </ul>
-
-            <h2 style="color: var(--accent-green);">Bundled Content and Optional Recitation</h2>
-            <p>The complete Quran text, tafsir, hadith, duas, the Names, the full Juz Amma recitation (surahs 78–114) and all bundled audio are inside the APK and work offline. The only network feature is the optional streaming or download of the remaining surahs by Mishary Rashid Alafasy, via AlQuran Cloud (Islamic Network): it happens only at your request, and nothing is downloaded automatically.</p>
-            <ul>
-                <li><strong>Quran text:</strong> Tanzil Quran Text (Uthmani v1.1), Hafs from Asim — CC BY 3.0, stored verbatim and never modified.</li>
-                <li><strong>Quran font:</strong> Amiri Quran — SIL Open Font License 1.1.</li>
-                <li><strong>Tafsir:</strong> At-Tafsir Al-Muyassar, King Fahd Complex for Printing the Holy Quran (Madinah), via QuranEnc.com — redistributed verbatim.</li>
-                <li><strong>Hadith:</strong> the fawazahmed0 hadith dataset — The Unlicense (public domain).</li>
-                <li><strong>Names:</strong> the Names_Of_Allah_Json dataset (MIT License), from Dr Saeed bin Ali bin Wahf Al-Qahtani's <em>Sharh Asma' Allah Al-Husna</em>. Explanations are shown as supplied, with nothing added.</li>
-                <li><strong>Audio:</strong> CC0 recordings by Adam-synagda and sonically_sound; one CC BY 3.0 Fajr Adhan from the Islamic Center Malmö; five Doha, Qatar Adhan recordings marked with the Public Domain Mark 1.0; a Salawat recording by Ibra7imbey via Pixabay under the Pixabay Content License; the remaining Salawat and notification chimes are original recordings made for this app.</li>
-                <li><strong>Juz Amma recitation:</strong> Mishary Rashid Alafasy, via AlQuran Cloud (Islamic Network). Juz Amma ships inside the app at 128 kbps and works offline. Recitation rights remain with their owners; the app claims no ownership and offers an in-app delete action for every downloaded surah.</li>
-            </ul>
-            <p>Full attributions and complete licence texts are available offline inside the app under <strong>Settings &rarr; Sources, licenses &amp; attributions</strong>.</p>
-
-            <h2 style="color: var(--accent-green);">Hadith, Dua and Names Sources</h2>
-            <p>Hadith are taken only from the authentic collections (Sahih al-Bukhari, Sahih Muslim, Sunan Abu Dawud, Jami at-Tirmidhi, Sunan an-Nasa'i, Sunan Ibn Majah) with the book and hadith number shown. Duas are from the Qur'an and the authentic Sunnah. The dataset follows the open-source fawazahmed0 hadith collection (The Unlicense / public domain) and the numbering used on sunnah.com. The Names come from the Names_Of_Allah_Json dataset (MIT License) from Al-Qahtani's book, shown as supplied.</p>
-
-            <h2 style="color: var(--accent-green);">Support &amp; Contact</h2>
-            <p>Momen Prayer is free, with no ads, accounts, subscriptions, donations, cash wallets or paid features. Settings offers an optional WhatsApp contact link for questions and problem reports; WhatsApp has its own privacy policy, and the app never sends data automatically.</p>
-        </div>
-
-        <div class="footer">
-            <p>Developed by إبراهيم عبد القادر © 2026 - جميع الحقوق محفوظة</p>
-        </div>
+    <div class="section-title">ملخص سريع</div>
+    <div class="grid">
+      <section class="card half">
+        <h2><span class="icon">🛡️</span>لا نجمع بياناتك</h2>
+        <p>لا يجمع التطبيق أي بيانات شخصية ولا يشاركها، ولا يستخدم معرّفات إعلانية أو أدوات تتبّع أو تحليلات. لا حسابات، لا اشتراكات، لا خوادم خاصة بنا.</p>
+      </section>
+      <section class="card half">
+        <h2><span class="icon">📱</span>محلي على جهازك</h2>
+        <p>المواقيت، القبلة، الإعدادات، العلامات، المفضلة، وسجل الصلاة والذكر تُحفظ وتُعالج محليًا على جهازك فقط.</p>
+      </section>
+      <section class="card half">
+        <h2><span class="icon">📖</span>القرآن بدون إنترنت</h2>
+        <p>نص القرآن الكريم والتفسير الميسر مضمّنان داخل التطبيق ويعملان دون اتصال. لا يوجد أي محتوى تلاوة صوتية مضمّن داخل APK.</p>
+      </section>
+      <section class="card half">
+        <h2><span class="icon">🎧</span>التلاوة عند طلبك فقط</h2>
+        <p>بثّ أو تنزيل التلاوة اختياري بالكامل وبطلبك أنت فقط. لا تنزيل تلقائي، ويمكنك حذف أي سورة منزّلة من داخل التطبيق.</p>
+      </section>
     </div>
 
+    <div class="section-title">سياسة الخصوصية (بالعربية)</div>
+    <div class="grid">
+      <section class="card">
+        <h2><span class="icon">ℹ️</span>حول التطبيق</h2>
+        <p>«مؤمن صلاة» تطبيق إسلامي خدمي لمواقيت الصلاة، القبلة، القرآن الكريم والتفسير، الأذكار، الأدعية، الأحاديث، أسماء الله الحسنى، رمضان، والسبحة/الزكاة. التطبيق مجاني بالكامل، بلا إعلانات، بلا اشتراكات، وبلا تبرعات أو محافظ إلكترونية.</p>
+        <div class="badge-row">
+          <span class="badge">المطور: إبراهيم عبد القادر</span>
+          <span class="badge">الحزمة: com.ibrahimabdelkader.momen</span>
+          <span class="badge">Android 8.0+</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="icon">🔒</span>البيانات والخصوصية</h2>
+        <ul>
+          <li><strong>عدم جمع البيانات:</strong> لا نجمع ولا نشارك أي بيانات شخصية. لا توجد أدوات تحليلات، ولا SDKs إعلانية، ولا معرّفات تتبّع.</li>
+          <li><strong>معالجة محلية:</strong> حساب المواقيت والقبلة والإعدادات وسجل الصلوات والذكر يتم على جهازك. الموقع التقريبي (بمستوى المدينة) يُستخدم لحساب المواقيت/القبلة فقط، ويمكن حفظ آخر موقع محليًا لإعادة الحساب.</li>
+          <li><strong>لا يوجد حساب:</strong> التطبيق لا يطلب تسجيل دخول ولا ينشئ ملفًا شخصيًا لك على أي خادم.</li>
+          <li><strong>الإشعارات محلية:</strong> إشعارات الأذان/الصلاة/التذكير تُجدول محليًا على الجهاز. قد يظهر اسم الصلاة ووقتها على شاشة القفل حسب إعدادات أندرويد لديك.</li>
+          <li><strong>الخرائط/الاتجاهات:</strong> زر الاتجاهات في شاشة القبلة قد يفتح تطبيق خرائط أو متصفح خارجي ويمرّر له الإحداثيات؛ هذا يخضع لسياسة خصوصية التطبيق الخارجي. تطبيق «مؤمن» نفسه لا يرسل بياناتك لأي خادم.</li>
+          <li><strong>بدون محدّث داخلي:</strong> لا يتحقق التطبيق من التحديثات تلقائيًا ولا يحمل تحديثات بنفسه؛ التحديث يكون من القناة التي تختارها.</li>
+          <li><strong>مسح البيانات المؤقتة:</strong> زر «مسح البيانات المؤقتة» يحذف الملفات المؤقتة فقط ولا يمس الإعدادات أو العلامات أو المفضلة أو السجلات أو التنزيلات.</li>
+          <li><strong>تصفير اختياري مؤكد:</strong> زر تصفير عدّادات الذكر/سجل الصلوات يصفّر تلك العدّادات فقط بعد تأكيد صريح، ولا يحذف القرآن/التفسير/المحتوى أو إعداداتك الأخرى.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="icon">🌐</span>الاتصال بالإنترنت (اختياري فقط)</h2>
+        <p><strong>لا توجد تلاوة قرآنية مضمّنة داخل التطبيق.</strong> لا يتصل التطبيق بالشبكة إلا عندما تختار أنت بثّ أو تنزيل سورة لقارئ محدد.</p>
+        <ul>
+          <li>عند الطلب فقط، يتم جلب ملف الصوت من خدمة AlQuran Cloud (Islamic Network) عبر <span dir="ltr">cdn.islamic.network</span>.</li>
+          <li>لا يُرسل التطبيق اسمك أو موقعك أو معرّف إعلاني أو أي معرّف إضافي مع الطلب.</li>
+          <li>خادم CDN سيستلم عنوان IP الخاص بالاتصال كما يحدث في أي طلب HTTPS عادي (أمر تقني خارج تحكم التطبيق).</li>
+          <li>التنزيلات تُحفظ في مساحة التطبيق الخاصة على جهازك، ويمكن حذف كل سورة منزّلة من شاشتها.</li>
+          <li>لا يوجد تنزيل تلقائي في الخلفية للتلاوات.</li>
+        </ul>
+        <div class="highlight">المحتوى الأساسي (القرآن نصًا، التفسير، الأذكار، الأدعية، الأحاديث، الأسماء) يعمل دون إنترنت.</div>
+      </section>
+
+      <section class="card">
+        <h2><span class="icon">🎙️</span>الميكروفون (اختياري تمامًا)</h2>
+        <p>لا يُطلب إذن الميكروفون إلا عند ضغطك على زر «مراجعة صوتية» داخل مراجعة الحفظ. يستخدم التطبيق محرك التعرف الصوتي في نظام أندرويد. قد يعالج النظام الصوت على الجهاز أو عبر مزوّد النظام حسب إعدادات جهازك وسياسة ذلك المزوّد؛ التطبيق نفسه لا يرفع تسجيلك إلى خادم خاص به. التعرف الصوتي قد يخطئ، والمرجع النهائي هو المصحف أو المعلّم.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="icon">✅</span>الأذونات المستخدمة ولماذا</h2>
+        <ul>
+          <li><strong>الموقع التقريبي:</strong> لحساب مواقيت الصلاة واتجاه القبلة (يمكنك إدخال الموقع يدويًا بدلًا منه).</li>
+          <li><strong>الإشعارات:</strong> لإظهار تنبيهات الأذان/الصلاة/التذكير.</li>
+          <li><strong>المنبّهات الدقيقة:</strong> لدقة وقت الأذان والتذكير.</li>
+          <li><strong>إعادة التشغيل / إبقاء الجهاز مستيقظًا / خدمة أمامية:</strong> لضمان استمرار جدولة التنبيهات وتشغيل صوت التنبيه بشكل موثوق.</li>
+          <li><strong>تجاهل تحسين البطارية (اختياري):</strong> لتحسين موثوقية التنبيهات على بعض الأجهزة.</li>
+          <li><strong>الإنترنت:</strong> فقط لبث/تنزيل التلاوة عندما تطلب ذلك.</li>
+          <li><strong>الميكروفون:</strong> فقط لمراجعة الحفظ الصوتية عند ضغط الزر.</li>
+          <li><strong>الاهتزاز:</strong> للتنبيه واللمس التفاعلي.</li>
+        </ul>
+        <p class="small">لا يوجد إذن كاميرا، جهات اتصال، ملفات/تخزين مشترك، أو تثبيت حزم.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="icon">📚</span>المحتوى والتراخيص</h2>
+        <p>التطبيق يعرض مصادر المحتوى والتراخيص داخل شاشة «المصادر والتراخيص». من أبرز المصادر:</p>
+        <ul>
+          <li><strong>نص القرآن:</strong> Tanzil (Uthmani v1.1) — CC BY 3.0.</li>
+          <li><strong>خط المصحف:</strong> Amiri Quran — SIL OFL.</li>
+          <li><strong>التفسير:</strong> التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف.</li>
+          <li><strong>الأحاديث/الأدعية/الأسماء:</strong> مصادر موثّقة ومذكورة داخل التطبيق (Unlicense/MIT حسب المصدر).</li>
+          <li><strong>التلاوات:</strong> عبر AlQuran Cloud (Islamic Network) عند الطلب؛ الحقوق لأصحابها.</li>
+          <li><strong>صور الخلفيات:</strong> صور مرخّصة من Wikimedia Commons مضغوطة داخل التطبيق مع نسب المصدر/الترخيص في المستودع وملفات notices.</li>
+        </ul>
+      </section>
+
+      <section class="card half">
+        <h2><span class="icon">🔗</span>روابط رسمية</h2>
+        <div class="kvs">
+          <div class="kv"><span class="k">سياسة الخصوصية</span><a class="v" href="https://ibrahim-abdelkader1997.github.io/momen-privacy/">momen-privacy</a></div>
+          <div class="kv"><span class="k">الإصدارات (APK)</span><a class="v" href="https://github.com/ibrahim-abdelkader1997/momen-salah-releases/releases">releases</a></div>
+          <div class="kv"><span class="k">الكود المصدري</span><a class="v" href="https://github.com/ibrahim-abdelkader1997/momen-salah">momen-salah</a></div>
+        </div>
+      </section>
+
+      <section class="card half">
+        <h2><span class="icon">🧾</span>تحقق من ملف APK (v2.0.1)</h2>
+        <div class="hash">SHA-256: 3010bdd2421d79322285a1ef5570d33572fa52c24a1b7bc54c92232ae1067041
+File: Momen-Prayer-v2.0.1-full-stable.apk
+Size: 20,108,821 bytes
+Package: com.ibrahimabdelkader.momen
+Version: 2.0.1 (9)</div>
+        <p class="small">تحقق بالأمر: <span dir="ltr" style="font-family:ui-monospace,monospace">sha256sum Momen-Prayer-v2.0.1-full-stable.apk</span></p>
+      </section>
+
+      <section class="card">
+        <h2><span class="icon">🧪</span>تقارير أمنية مستقلة</h2>
+        <p>التقارير المتاحة حاليًا كانت على إصدارات سابقة (v1.0.0) وتُحتفظ بها كسجل تاريخي. لفحص الإصدار الحالي، يُفضّل رفع ملف <strong>v2.0.1</strong> نفسه إلى VirusTotal/MobSF والتحقق من بصمة SHA-256 أعلاه.</p>
+        <ul>
+          <li><a href="https://www.virustotal.com/gui/file/4c3dab059bd894f6790c15bd94fb075df0686b2a4c5e1f895c2576e2c77a4f2b" rel="noopener">VirusTotal (تقرير تاريخي — v1.0.0)</a></li>
+          <li><a href="https://mobsf.live/static_analyzer/f902ce92457fa75ecdb984e48dc1df59/" rel="noopener">MobSF (تقرير تاريخي — v1.0.0)</a></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="icon">📬</span>التواصل</h2>
+        <p>للإبلاغ عن مشكلة أو طلب حذف/توضيح متعلق بالخصوصية، افتح تذكرة في مستودع الإصدارات:</p>
+        <p><a href="https://github.com/ibrahim-abdelkader1997/momen-salah-releases/issues" rel="noopener">github.com/ibrahim-abdelkader1997/momen-salah-releases/issues</a></p>
+        <p class="small">يمكن أيضًا إضافة وسيلة تواصل رسمية داخل شاشة الإعدادات في التطبيق.</p>
+      </section>
+    </div>
+
+    <div class="section-title">Privacy Policy (English)</div>
+    <div class="grid">
+      <section class="card en">
+        <h2><span class="icon">EN</span>Summary</h2>
+        <p><strong>Momen Prayer</strong> is a free Islamic app (prayer times, Qibla, Quran text + tafsir, adhkar, duas, hadith, Names of Allah, Ramadan/zakat tools). It contains <strong>no ads, no tracking, no subscriptions, and no account system</strong>.</p>
+        <ul>
+          <li><strong>Data collection:</strong> none. The app does not collect or sell personal data.</li>
+          <li><strong>On-device storage:</strong> settings, location (approximate/city-level if you allow), bookmarks, favorites, prayer/dhikr counters are stored locally on your device.</li>
+          <li><strong>Internet use (optional only):</strong> no recitation audio is bundled. The app connects to the network only when you choose to stream/download a recitation from AlQuran Cloud (Islamic Network, cdn.islamic.network). No name, location, or advertising ID is attached by the app. The CDN receives your IP address as part of any normal HTTPS request.</li>
+          <li><strong>Microphone (optional only):</strong> requested only when you tap voice memorization review. Android/system speech recognition may process audio according to your device/provider policy; the app does not upload recordings to its own server.</li>
+          <li><strong>Notifications/alarms/location:</strong> used for prayer reminders, exact Adhan timing, and Qibla/prayer-time calculation. You can deny permissions and use manual location.</li>
+          <li><strong>Clear/reset:</strong> temporary-data clear removes cache only; counter reset affects only selected dhikr/prayer counters after confirmation.</li>
+        </ul>
+        <p class="small">Current release: v2.0.1 (versionCode 9) — SHA-256: <span style="font-family:ui-monospace,monospace">3010bdd2421d79322285a1ef5570d33572fa52c24a1b7bc54c92232ae1067041</span></p>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <div class="brandline">مؤمن صلاة · Momen Prayer</div>
+      <div>تطبيق مجاني للعبادة اليومية — بهدوء وخصوصية.</div>
+      <div style="margin-top:8px;">© 2026 إبراهيم عبد القادر — Ibrahim Abdelkader</div>
+    </footer>
+  </div>
 </body>
 </html>
